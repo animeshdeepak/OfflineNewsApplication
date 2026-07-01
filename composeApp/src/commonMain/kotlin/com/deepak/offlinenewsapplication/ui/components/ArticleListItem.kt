@@ -5,13 +5,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.deepak.offlinenewsapplication.data.local.ArticleEntity
 
 @Composable
@@ -28,7 +33,15 @@ fun ArticleListItem(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
+        if (!article.urlToImage.isNullOrBlank()) {
+            AsyncImage(
+                model = article.urlToImage,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(56.dp).clip(RoundedCornerShape(8.dp)),
+            )
+        }
+        Column(modifier = Modifier.weight(1f).padding(start = if (article.urlToImage.isNullOrBlank()) 0.dp else 12.dp)) {
             Text(
                 text = article.title,
                 style = MaterialTheme.typography.titleMedium,
