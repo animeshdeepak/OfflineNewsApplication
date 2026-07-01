@@ -11,7 +11,10 @@ fun appModules(): List<Module> = listOf(
     networkModule,
     daoModule,
     repositoryModule,
-    // per-screen viewModel modules are added here once those screens exist (Phase 3).
+    feedModule,
+    searchModule,
+    bookmarksModule,
+    articleDetailModule,
 )
 
 fun initKoin(config: KoinAppDeclaration? = null) {
