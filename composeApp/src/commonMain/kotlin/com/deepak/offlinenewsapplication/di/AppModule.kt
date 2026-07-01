@@ -8,8 +8,10 @@ expect fun platformModule(): Module
 
 fun appModules(): List<Module> = listOf(
     platformModule(),
-    // networkModule, daoModule, repositoryModule, and per-screen viewModel modules
-    // are added here once those pieces exist (Phase 2/3 of the project plan).
+    networkModule,
+    daoModule,
+    repositoryModule,
+    // per-screen viewModel modules are added here once those screens exist (Phase 3).
 )
 
 fun initKoin(config: KoinAppDeclaration? = null) {
