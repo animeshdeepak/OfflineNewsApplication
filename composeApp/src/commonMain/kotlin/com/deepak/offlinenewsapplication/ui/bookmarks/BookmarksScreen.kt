@@ -1,16 +1,12 @@
 package com.deepak.offlinenewsapplication.ui.bookmarks
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -20,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.deepak.offlinenewsapplication.data.local.ArticleEntity
+import com.deepak.offlinenewsapplication.ui.components.ArticleListItem
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -53,24 +50,13 @@ fun BookmarksScreen(
                 items(count = articles.itemCount) { index ->
                     val article: ArticleEntity? = articles[index]
                     if (article != null) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onArticleClick(article.url) }
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                        ) {
-                            Text(
-                                text = article.title,
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            if (!article.sourceName.isNullOrBlank()) {
-                                Text(
-                                    text = article.sourceName,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
+                        ArticleListItem(
+                            article = article,
+                            onClick = { onArticleClick(article.url) },
+                            onBookmarkToggle = {
+                                viewModel.setBookmarked(article.url, !article.isBookmarked)
+                            },
+                        )
                     }
                 }
             }

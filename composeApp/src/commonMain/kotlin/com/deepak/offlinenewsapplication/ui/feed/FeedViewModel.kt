@@ -20,6 +20,8 @@ class FeedViewModel(private val repository: NewsRepository) : ViewModel() {
     private val isRefreshing = MutableStateFlow(false)
     private val refreshError = MutableStateFlow<String?>(null)
 
+    val isRefreshingState: StateFlow<Boolean> = isRefreshing
+
     val uiState: StateFlow<FeedUiState> =
         combine(isRefreshing, refreshError, repository.hasFeedCache()) { refreshing, error, hasCache ->
             when {
@@ -47,5 +49,9 @@ class FeedViewModel(private val repository: NewsRepository) : ViewModel() {
                 isRefreshing.value = false
             }
         }
+    }
+
+    fun setBookmarked(url: String, bookmarked: Boolean) {
+        viewModelScope.launch { repository.setBookmarked(url, bookmarked) }
     }
 }

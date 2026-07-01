@@ -26,6 +26,7 @@ class SearchViewModel(private val repository: NewsRepository) : ViewModel() {
     private val refreshError = MutableStateFlow<String?>(null)
 
     val queryState: StateFlow<String> = query
+    val isRefreshingState: StateFlow<Boolean> = isRefreshing
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<SearchUiState> =
@@ -71,5 +72,9 @@ class SearchViewModel(private val repository: NewsRepository) : ViewModel() {
                 isRefreshing.value = false
             }
         }
+    }
+
+    fun setBookmarked(url: String, bookmarked: Boolean) {
+        viewModelScope.launch { repository.setBookmarked(url, bookmarked) }
     }
 }
