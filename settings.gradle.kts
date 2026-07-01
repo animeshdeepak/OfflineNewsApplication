@@ -23,5 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "OfflineNewsApplication"
-include(":app")
+include(":composeApp")
  
