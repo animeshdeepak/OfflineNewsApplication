@@ -88,6 +88,7 @@ kotlin {
                 implementation(libs.ktor.serialization.kotlinx.json)
 
                 implementation(libs.room.runtime)
+                implementation(libs.room.paging)
                 implementation(libs.sqlite.bundled)
 
                 implementation(libs.paging.common)
@@ -98,6 +99,7 @@ kotlin {
 
                 implementation(libs.navigation.compose)
 
+                implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
                 implementation(libs.kotlinx.datetime)
             }
